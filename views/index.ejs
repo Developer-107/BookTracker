@@ -1,0 +1,54 @@
+<%- include('partials/header.ejs'); -%>
+
+
+<main>
+    <section class="py-5 text-center container">
+        <div class="row py-lg-5">
+            <div class="col-lg-6 col-md-8 mx-auto">
+                <h1 class="fw-light">BookTracker</h1>
+                <p class="lead text-body-secondary">Add the books you’ve read below and rate them!
+                    Keep track of your reading journey—each book, your thoughts, and ratings all in one place.
+                    Simple, personal, and fun!</p>
+                <p> <a href="/add" class="btn btn-outline-secondary my-2">Add book</a> <a href="https://github.com/Developer-107"
+                                                                                       class="btn btn-secondary my-2">Contact me</a> </p>
+            </div>
+        </div>
+    </section>
+    <div class="album py-5 bg-body-tertiary">
+        <div class="container">
+            <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-3">
+
+                <% booklist.forEach((book) =>{ %>
+                <div class="col">
+                    <div class="card shadow-sm"> <img src=<%= book.image_url%>
+                                                      class="card-img-top"
+                                                      alt="Book Cover"
+                                                      height="225"
+                                                      style="object-fit: cover; object-position: top; width: 100%;" >
+                            <title>Placeholder</title>
+
+
+                        <div class="card-body">
+                            <h4 class="card-title"><%= book.title %></h4>
+                            <h6 class="card-title"><%= book.author %></h6>
+                            <p class="card-text"> <%= book.description %></p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div class="btn-group"> <button onclick="window.location.href='/add/<%= book.id %>'" type="button"
+                                                                class="btn btn-sm btn-outline-secondary">Edit</button> <button onclick="window.location.href='/delete/<%= book.id %>'" type="button"
+                                                                                                                               class="btn btn-sm btn-secondary">Delete</button> </div> <small
+                                        class="text-body-secondary">Read date: <%= book.read_date.toISOString().split("T")[0]; %></small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <% }); %>
+
+
+
+            </div>
+        </div>
+    </div>
+</main>
+
+<%- include('partials/footer.ejs'); -%>

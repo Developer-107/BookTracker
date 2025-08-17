@@ -1,0 +1,69 @@
+<%- include('partials/header.ejs'); -%>
+
+
+
+<main>
+
+
+    <section class="py-5 text-center container">
+        <div class="container">
+            <div class="row justify-content-center">
+
+            <div class="col-6">
+
+            <form action="<%= book ? '/add/' + book.id + "?_method=PATCH" : '/add' %>" method="POST" class="book-form">
+            <h2>Add a Book</h2>
+
+            <!-- Book Title -->
+            <div class="mb-3">
+                <label for="title" class="form-label">Book Title</label>
+                <input type="text" id="title" name="title" class="form-control" placeholder="Enter book title" required
+                       value="<%= book ? book.title : '' %>" >
+            </div>
+
+            <!-- Book Author -->
+            <div class="mb-3">
+                <label for="author" class="form-label">Book Author</label>
+                <input type="text" id="author" name="author" class="form-control" placeholder="Enter book author" required
+                       value="<%= book ? book.author : '' %>">
+            </div>
+
+            <!-- Date Read -->
+            <div class="mb-3">
+                <label for="dateRead" class="form-label">Date Read</label>
+                <input type="date" id="dateRead" name="dateRead" class="form-control" value="<%= book && book.read_date ? book.read_date.toISOString().split('T')[0] : '' %>">
+            </div>
+
+            <!-- Rating -->
+            <div class="mb-3">
+                <label for="rating" class="form-label">Rating (1–10)</label>
+                <input type="number" id="rating" name="rating" class="form-control" min="1" max="10" placeholder="Rate the book" required
+                       value="<%= book ? book.rating : '' %>">
+            </div>
+
+            <!-- Book Description -->
+            <div class="mb-3">
+                <label for="description" class="form-label">Book description</label>
+                <textarea id="description" name="description" class="form-control"
+                          rows="3" placeholder="Add a brief description or notes about the book"><%= book ? book.description : '' %></textarea>
+            </div>
+
+
+
+            <!-- Submit Button -->
+            <button type="submit" class="btn btn-secondary">Add Book</button>
+        </form>
+        </div>
+        </div>
+        </div>
+    </section>
+
+
+</main>
+
+
+
+
+
+
+<%- include('partials/footer.ejs'); -%>
